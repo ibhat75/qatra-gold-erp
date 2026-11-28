@@ -141,6 +141,12 @@
           <div id="live-clock-mobile" class="sm:hidden text-[11px] text-emerald-300 font-semibold">Live</div>
         </div>
 
+        <!-- Master Laptop / Viewer Mode Toggle Pill -->
+        <button id="role-mode-btn" onclick="openMasterAuthModal()" title="Switch between View-Only and Master Laptop Edit Mode" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i id="role-mode-icon" data-lucide="eye" class="w-4 h-4 text-amber-400"></i>
+          <span id="role-mode-label">View-Only Mode</span>
+        </button>
+
         <!-- Export / Backup Button -->
         <button onclick="openBackupModal()" title="Backup & Export Data" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/60 text-cyan-200 text-xs font-medium flex items-center gap-1.5 transition">
           <i data-lucide="database-backup" class="w-4 h-4 text-cyan-400"></i>
@@ -180,18 +186,7 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
 
-    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
-    <section id="view-dashboard" class="tab-view space-y-6">
-      <!-- Welcome / Plant Status Banner -->
-      <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-700 mb-1">
-            <span class="w-2 h-2 rounded-full bg-cyan-500"></span> Plant Operations Overview
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">A R Enterprises — <span class="text-amber-600">QATRA Gold</span> Bottling Unit</h2>
-          <p class="text-sm text-slate-500 mt-0.5">Real-time synchronized plant floor, inventory, dispatch, finance, and BIS quality compliance.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2" data-master-only="true">
           <button onclick="switchTab('production')" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="plus-circle" class="w-4 h-4"></i> Log Production
           </button>
@@ -202,6 +197,17 @@
             <i data-lucide="check-circle-2" class="w-4 h-4"></i> Log QC Test
           </button>
         </div>
+      </div>
+
+      <!-- Read-Only Viewer Banner (Visible when locked) -->
+      <div id="viewer-lock-banner" class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs text-amber-900">
+          <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span><strong>View-Only Device Mode:</strong> Data editing is locked on this device. Only the authorized <strong>Master Laptop</strong> can enter or modify plant figures.</span>
+        </div>
+        <button onclick="openMasterAuthModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold shrink-0">
+          Unlock Master Laptop
+        </button>
       </div>
 
       <!-- KPI Cards Grid -->
@@ -300,7 +306,7 @@
     <section id="view-production" class="tab-view hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Production Entry Form -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
+        <div data-master-only="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
           <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2 mb-1">
             <i data-lucide="factory" class="w-5 h-5 text-cyan-600"></i> Log Bottling Batch
           </h3>
@@ -371,7 +377,7 @@
         </div>
 
         <!-- Production Logs Table -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2 flex flex-col">
+        <div data-expand-on-view="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2 flex flex-col">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="font-bold text-lg text-slate-900">Production Batch Register</h3>
@@ -416,7 +422,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- New Purchase / GRN Form -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
+        <div data-master-only="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
           <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2 mb-1">
             <i data-lucide="package-plus" class="w-5 h-5 text-amber-600"></i> Record Inward Purchase (GRN)
           </h3>
@@ -479,7 +485,7 @@
         </div>
 
         <!-- Purchase Orders History Table -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
+        <div data-expand-on-view="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
           <h3 class="font-bold text-lg text-slate-900 mb-1">Purchase & GRN Register</h3>
           <p class="text-xs text-slate-500 mb-4">History of raw materials procured by A R Enterprises</p>
 
@@ -508,7 +514,7 @@
     <section id="view-sales" class="tab-view hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Create Sales / Dispatch Invoice -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
+        <div data-master-only="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
           <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2 mb-1">
             <i data-lucide="truck" class="w-5 h-5 text-cyan-600"></i> Create Dispatch & Tax Invoice
           </h3>
@@ -579,7 +585,7 @@
         </div>
 
         <!-- Sales Invoices Table -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
+        <div data-expand-on-view="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="font-bold text-lg text-slate-900">Sales & Dispatch Invoices</h3>
@@ -637,7 +643,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Record General Expense / Receipt -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
+        <div data-master-only="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
           <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2 mb-1">
             <i data-lucide="wallet" class="w-5 h-5 text-amber-600"></i> Record Plant Voucher
           </h3>
@@ -687,7 +693,7 @@
         </div>
 
         <!-- Unified Cashbook / Daybook Ledger -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
+        <div data-expand-on-view="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="font-bold text-lg text-slate-900">A R Enterprises — Unified Daybook</h3>
@@ -729,7 +735,7 @@
     <section id="view-qc" class="tab-view hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Lab Testing Form -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
+        <div data-master-only="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-1 h-fit">
           <div class="flex items-center justify-between mb-1">
             <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
               <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-600"></i> BIS IS 14543 Lab Log
@@ -795,7 +801,7 @@
         </div>
 
         <!-- QC History & Batch Release Certificates -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
+        <div data-expand-on-view="true" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:col-span-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h3 class="font-bold text-lg text-slate-900">Quality Assurance & Batch Release Register</h3>
@@ -873,8 +879,71 @@
         <button onclick="exportFullJSON()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-2">
           <i data-lucide="download-cloud" class="w-4 h-4 text-amber-400"></i> Download Full Plant Backup (JSON)
         </button>
+        <label data-master-only="true" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="upload-cloud" class="w-4 h-4 text-amber-700"></i> Restore / Import Backup (JSON)
+          <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importFullJSON(event)" />
+        </label>
         <button onclick="exportAccountsCSV()" class="w-full py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-xs flex items-center justify-center gap-2">
           <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Accounts & Sales Ledger (CSV)
+        </button>
+        <div data-master-only="true" class="pt-2 border-t border-slate-200 mt-1">
+          <button id="btn-reset-plant" onclick="confirmResetPlantData()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Clear Demo Data & Start Fresh (0 Stock)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MASTER LAPTOP PIN AUTH MODAL ==================== -->
+  <div id="master-auth-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-slate-950">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="master-modal-title" class="font-bold text-base text-slate-900">Master Laptop Access</h3>
+            <p class="text-[11px] text-slate-500">A R Enterprises — QATRA Gold</p>
+          </div>
+        </div>
+        <button onclick="closeModal('master-auth-modal')" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Unlock Form (Shown when device is in View-Only Mode) -->
+      <div id="master-unlock-box" class="space-y-3">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          All mobile phones and secondary screens stay in <strong>View-Only Mode</strong>. Enter your Master Admin PIN on your primary laptop to enable editing.
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Master Admin PIN</label>
+          <input type="password" id="master-pin-input" maxlength="8" inputmode="numeric" placeholder="Enter PIN (Default: 1454)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest focus:ring-2 focus:ring-amber-500 outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">Default Master PIN: <span class="font-mono font-bold text-slate-600">1454</span> (Changeable once unlocked)</p>
+        </div>
+        <button onclick="verifyMasterPin()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs shadow-md transition">
+          Unlock Editing on This Laptop
+        </button>
+      </div>
+
+      <!-- Active Master Controls (Shown when unlocked on Master Laptop) -->
+      <div id="master-active-box" class="hidden space-y-3">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+          <strong>Master Laptop Unlocked:</strong> You can add/edit all plant data on this device. Phones & other screens remain View-Only.
+        </div>
+        <div class="pt-1 border-t border-slate-100 space-y-2">
+          <label class="block text-xs font-semibold text-slate-700">Change Master Admin PIN</label>
+          <div class="flex gap-2">
+            <input type="password" id="new-master-pin" maxlength="8" inputmode="numeric" placeholder="New 4-8 digit PIN" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:ring-2 focus:ring-cyan-500" />
+            <button onclick="updateMasterPin()" class="px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs">
+              Save PIN
+            </button>
+          </div>
+        </div>
+        <button onclick="lockMasterMode()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock Device Back to View-Only
         </button>
       </div>
     </div>
@@ -1009,6 +1078,109 @@
     let plantDocRef = null;
     let isCloudConnected = false;
 
+    // --- MASTER LAPTOP vs VIEW-ONLY ACCESS CONTROL ---
+    let isMasterUnlocked = false;
+
+    function getActiveMasterPin() {
+      return (plantState && plantState.masterPin) ? String(plantState.masterPin) : "1454";
+    }
+
+    function applyAccessRoleUI() {
+      // Show/Hide all data-entry forms and destructive controls
+      document.querySelectorAll('[data-master-only="true"]').forEach(el => {
+        if (isMasterUnlocked) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // Expand data tables to full width when entry forms are hidden in View-Only Mode
+      document.querySelectorAll('[data-expand-on-view="true"]').forEach(el => {
+        if (isMasterUnlocked) {
+          el.classList.remove('lg:col-span-3');
+          el.classList.add('lg:col-span-2');
+        } else {
+          el.classList.remove('lg:col-span-2');
+          el.classList.add('lg:col-span-3');
+        }
+      });
+
+      const banner = document.getElementById('viewer-lock-banner');
+      if (banner) banner.classList.toggle('hidden', isMasterUnlocked);
+
+      const btn = document.getElementById('role-mode-btn');
+      const icon = document.getElementById('role-mode-icon');
+      const label = document.getElementById('role-mode-label');
+      if (btn && icon && label) {
+        if (isMasterUnlocked) {
+          btn.className = "px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition";
+          icon.setAttribute('data-lucide', 'shield-check');
+          label.textContent = "Master Laptop";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition";
+          icon.setAttribute('data-lucide', 'eye');
+          label.textContent = "View-Only";
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.openMasterAuthModal = function() {
+      const unlockBox = document.getElementById('master-unlock-box');
+      const activeBox = document.getElementById('master-active-box');
+      const pinInput = document.getElementById('master-pin-input');
+      if (isMasterUnlocked) {
+        unlockBox.classList.add('hidden');
+        activeBox.classList.remove('hidden');
+      } else {
+        unlockBox.classList.remove('hidden');
+        activeBox.classList.add('hidden');
+        if (pinInput) pinInput.value = '';
+      }
+      openModal('master-auth-modal');
+      if (!isMasterUnlocked && pinInput) setTimeout(() => pinInput.focus(), 100);
+    };
+
+    window.verifyMasterPin = function() {
+      const entered = (document.getElementById('master-pin-input')?.value || '').trim();
+      if (entered === getActiveMasterPin()) {
+        isMasterUnlocked = true;
+        applyAccessRoleUI();
+        closeModal('master-auth-modal');
+        showToast("Master Laptop Mode Unlocked! Editing enabled on this device.");
+      } else {
+        showToast("Incorrect Master PIN. Device remains in View-Only Mode.", true);
+      }
+    };
+
+    window.updateMasterPin = async function() {
+      if (!isMasterUnlocked) return;
+      const newPin = (document.getElementById('new-master-pin')?.value || '').trim();
+      if (newPin.length < 4) {
+        showToast("Please enter at least a 4-digit PIN.", true);
+        return;
+      }
+      plantState.masterPin = newPin;
+      document.getElementById('new-master-pin').value = '';
+      await persistState("Master Admin PIN updated & synced across devices!");
+    };
+
+    window.lockMasterMode = function() {
+      isMasterUnlocked = false;
+      applyAccessRoleUI();
+      closeModal('master-auth-modal');
+      showToast("Device locked to View-Only Mode.");
+    };
+
+    function guardMasterEdit() {
+      if (!isMasterUnlocked) {
+        showToast("View-Only Device: Unlock Master Laptop PIN to modify plant records.", true);
+        return false;
+      }
+      return true;
+    }
+
     // --- FIREBASE REAL-TIME CLOUD SYNC ---
     async function initCloudSync() {
       try {
@@ -1088,6 +1260,7 @@
     // --- FORM HANDLERS ---
     document.getElementById('form-production').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!guardMasterEdit()) return;
       const batch = document.getElementById('prod-batch').value.trim().toUpperCase();
       const date = document.getElementById('prod-date').value;
       const shift = document.getElementById('prod-shift').value;
@@ -1130,6 +1303,7 @@
 
     document.getElementById('form-purchase').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!guardMasterEdit()) return;
       const supplier = document.getElementById('pur-supplier').value.trim();
       const invoice = document.getElementById('pur-invoice').value.trim().toUpperCase();
       const date = document.getElementById('pur-date').value;
@@ -1165,6 +1339,7 @@
 
     document.getElementById('form-sales').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!guardMasterEdit()) return;
       const customer = document.getElementById('sale-customer').value.trim();
       const city = document.getElementById('sale-city').value.trim();
       const vehicle = document.getElementById('sale-vehicle').value.trim().toUpperCase();
@@ -1214,6 +1389,7 @@
 
     document.getElementById('form-account').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!guardMasterEdit()) return;
       const type = document.getElementById('acc-type').value;
       const category = document.getElementById('acc-category').value;
       const amount = parseFloat(document.getElementById('acc-amount').value);
@@ -1233,6 +1409,7 @@
 
     document.getElementById('form-qc').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!guardMasterEdit()) return;
       const batch = document.getElementById('qc-batch').value.trim().toUpperCase();
       const stage = document.getElementById('qc-stage').value;
       const tds = parseFloat(document.getElementById('qc-tds').value);
@@ -1696,6 +1873,67 @@
       showToast("Accounts CSV exported for Tally / Excel!");
     };
 
+    window.importFullJSON = function(event) {
+      if (!guardMasterEdit()) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.rawMaterials || !imported.finishedGoods) {
+            showToast("Invalid QATRA Gold backup file.", true);
+            return;
+          }
+          plantState = imported;
+          closeModal('backup-modal');
+          await persistState("Plant data restored & synced across devices!");
+        } catch (err) {
+          showToast("Could not read JSON backup file.", true);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    };
+
+    let resetConfirmStep = false;
+    window.confirmResetPlantData = async function() {
+      if (!guardMasterEdit()) return;
+      const btn = document.getElementById('btn-reset-plant');
+      if (!resetConfirmStep) {
+        resetConfirmStep = true;
+        btn.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4"></i> Click Again to Confirm Resetting All Data to Zero`;
+        btn.className = "w-full py-2.5 px-4 rounded-xl bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md";
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => {
+          resetConfirmStep = false;
+          if (btn) {
+            btn.innerHTML = `<i data-lucide="rotate-ccw" class="w-4 h-4"></i> Clear Demo Data & Start Fresh (0 Stock)`;
+            btn.className = "w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-2";
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 5000);
+        return;
+      }
+
+      resetConfirmStep = false;
+      plantState = {
+        rawMaterials: {
+          preforms_small: 0, preforms_1l: 0, preforms_2l: 0,
+          caps_28mm: 0, labels_bopp: 0, shrink_film: 0,
+          jar_caps_20l: 0, minerals_consumables: 0
+        },
+        finishedGoods: { "250ml": 0, "500ml": 0, "1L": 0, "2L": 0, "20L": 0 },
+        productions: [],
+        purchases: [],
+        sales: [],
+        accounts: [],
+        qcLogs: []
+      };
+      closeModal('backup-modal');
+      await persistState("All demo records cleared! Ready for A R Enterprises real plant data.");
+    };
+
     function showToast(msg, isError = false) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -1733,6 +1971,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       setDefaultDates();
       document.getElementById('prod-batch').value = 'QG-B103';
+      applyAccessRoleUI();
       startLiveClock();
       initCloudSync();
     });
